@@ -1,0 +1,279 @@
+.notes-page {
+  min-height: 100vh;
+  background: var(--bg-page);
+}
+
+.notes-layout {
+  display: flex;
+  min-height: calc(100vh - 60px);
+}
+
+.notes-sidebar {
+  width: 240px;
+  flex: 0 0 240px;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border);
+  padding: 1.5rem 1rem;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  position: sticky;
+  top: 60px;
+}
+
+.notes-main {
+  flex: 1;
+  padding: 1.5rem;
+  max-width: none;
+}
+
+.notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.notes-filter-button {
+  display: none;
+  margin-bottom: 1rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: white;
+  font-weight: 600;
+}
+
+.notes-header h1 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.notes-count {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.notes-new-button {
+  background: var(--primary);
+  color: white;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  border: none;
+}
+
+.sidebar-section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.search-wrap {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem 0.5rem 2rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
+
+.filter-option {
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.filter-option.active {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.tags-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+
+.tag-filter-pill {
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  background: var(--primary-light);
+  color: var(--primary);
+  margin: 0.2rem;
+}
+
+.tag-filter-pill.selected {
+  background: var(--primary);
+  color: white;
+}
+
+.clear-filters {
+  font-size: 0.75rem;
+  color: var(--primary);
+  cursor: pointer;
+  margin-top: 0.5rem;
+  display: inline-block;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.notes-empty-state {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.notes-empty-content {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.notes-empty-content button {
+  margin-top: 1rem;
+}
+
+.notes-loading-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.skeleton-card {
+  min-height: 160px;
+  border-radius: var(--radius);
+  background: #f3f4f6;
+  animation: pulse 1.2s ease-in-out infinite;
+  border: 1px solid var(--border);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.skeleton-bar {
+  background: #e5e7eb;
+  border-radius: 6px;
+  height: 10px;
+}
+
+.skeleton-bar.title {
+  width: 62%;
+  height: 14px;
+}
+
+.skeleton-bar.content {
+  width: 100%;
+}
+
+.skeleton-bar.content.short {
+  width: 78%;
+}
+
+.skeleton-bar.tag {
+  width: 34%;
+  height: 16px;
+  margin-top: 0.2rem;
+}
+
+.skeleton-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.skeleton-bar.footer {
+  width: 42%;
+}
+
+.skeleton-bar.footer.short {
+  width: 30%;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1 }
+  50% { opacity: 0.5 }
+}
+
+.notes-sidebar-checkbox {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 900px) {
+  .notes-layout {
+    flex-direction: column;
+  }
+
+  .notes-sidebar {
+    width: 100%;
+    flex-basis: auto;
+    height: auto;
+    position: static;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 768px) {
+  .notes-filter-button {
+    display: inline-flex;
+  }
+
+  .notes-sidebar {
+    display: none !important;
+  }
+
+  .notes-sidebar.open {
+    display: block !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    z-index: 200;
+    box-shadow: var(--shadow-md);
+    border-right: 1px solid var(--border);
+    border-bottom: none;
+    background: var(--bg-card);
+  }
+}

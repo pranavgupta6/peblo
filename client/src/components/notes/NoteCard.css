@@ -1,0 +1,108 @@
+.note-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  min-height: 160px;
+  position: relative;
+  transition: all 0.15s ease;
+}
+
+.note-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.note-card-menu {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
+.note-card-menu-button {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.note-card-dropdown {
+  position: absolute;
+  top: 34px;
+  right: 0;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  min-width: 140px;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.note-card-dropdown-item {
+  display: block;
+  width: 100%;
+  border: none;
+  background: white;
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.note-card-dropdown-item:hover {
+  background: #f9fafb;
+}
+
+.note-card-dropdown-item.danger {
+  color: var(--danger);
+}
+
+.note-card-title {
+  font-weight: 600;
+  font-size: 1rem;
+  padding-right: 2rem;
+}
+
+.note-card-preview {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  min-height: 2.5rem;
+}
+
+.note-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+
+.note-card-tag {
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+}
+
+.note-card-footer {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.note-card-meta {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
